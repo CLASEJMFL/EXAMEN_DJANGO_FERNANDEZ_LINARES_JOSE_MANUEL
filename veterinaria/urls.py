@@ -21,4 +21,22 @@ urlpatterns = [
         views.intervencion_crear,
         name='intervencion_crear'
     ),
+    # EDITAR INTERVENCION
+    path(
+        'intervenciones/editar/<int:id>/', # << EL ID SE SACA DE URL 
+        views.intervencion_editar, 
+        name='intervencion_editar'
+    ),
+    # BORRAR INTERVENCION
+    path(
+        'intervenciones/eliminar/<int:id>/',
+        views.intervencion_eliminar,
+        name='intervencion_eliminar'
+    ),
+    # BUSQUEDAS AVANZADAS 
+    path(
+        'intervenciones/buscar/',
+        views.intervencion_buscar,
+        name='intervencion_buscar'
+    ),
 ]

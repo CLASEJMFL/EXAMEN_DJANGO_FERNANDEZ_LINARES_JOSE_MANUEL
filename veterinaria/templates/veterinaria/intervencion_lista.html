@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -47,6 +46,19 @@
 
         <!-- SEPARADOR ENTRE INTERVENCIONES -->
         <hr>
+        <!-- Esto generará un enlace diferente para cada intervención, utilizando su identificador. -->
+        <a href="{% url 'intervencion_editar' intervencion.id %}">
+            Editar
+        </a>
+
+        <!-- Añadir el enlace de eliminar   -->
+        <a href="{% url 'intervencion_eliminar' intervencion.id %}">
+            Eliminar
+        </a>
+        <!-- BUSQUEDA DE DATOS DE FORMA AVANZADA -->
+        <a href="{% url 'intervencion_buscar' %}">
+            Búsqueda avanzada
+        </a>
 
     <!-- SI NO EXISTE NINGUNA INTERVENCIÓN, MOSTRAMOS ESTE MENSAJE -->
     {% empty %}

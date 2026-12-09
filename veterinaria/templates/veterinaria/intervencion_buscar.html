@@ -1,0 +1,42 @@
+
+<h1>Buscar intervenciones</h1>
+
+<!-- FORMULARIO DE BUSQUEDA -->
+<form method="GET">
+
+    <!-- MOSTRAMOS LOS CAMPOS DEL FORMULARIO -->
+    {{ form.as_p }}
+
+    <!-- BOTON PARA BUSCAR -->
+    <button type="submit">Buscar</button>
+
+</form>
+
+<hr>
+
+<h2>Resultados de la búsqueda</h2>
+
+<!-- RECORREMOS LAS INTERVENCIONES ENCONTRADAS -->
+{% for intervencion in intervenciones %}
+
+    <p>
+        <strong>{{ intervencion.nombre }}</strong>
+    </p>
+
+    <p>
+        Nivel de riesgo: {{ intervencion.nivel_riesgo }}
+    </p>
+
+    <p>
+        Fecha programada: {{ intervencion.fecha_programada }}
+    </p>
+
+    <hr>
+
+{% empty %}
+
+    <p>No se han encontrado intervenciones.</p>
+
+{% endfor %}
+
+<a href="{% url 'intervencion_lista' %}">Volver al listado</a>

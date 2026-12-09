@@ -2,7 +2,7 @@
 from django import forms
 
 # IMPORTAMOS EL MODELO INTERVENCION QUE HEMOS CREADO EN MODELS.PY
-from .models import Intervencion
+from .models import Intervencion, Animal
 
 
 # CREAMOS UN FORMULARIO BASADO EN UN MODELO
@@ -46,3 +46,37 @@ class IntervencionForm(forms.ModelForm):
             # ASÍ PODEMOS SELECCIONAR UNO O VARIOS ANIMALES
             'animales': forms.CheckboxSelectMultiple(),
         }
+    
+from .models import Intervencion, Animal
+
+
+# Por que el formulario de búsqueda no crea ni modifica registros de la base de datos. 
+# Solo recoge criterios para filtrar información.
+
+class IntervencionBusquedaForm(forms.Form):
+
+    # NIVEL DE RIESGO MINIMO
+    riesgo_min = forms.IntegerField(
+        required=False,
+        label='Riesgo mínimo'
+    )
+
+    # NIVEL DE RIESGO MAXIMO
+    riesgo_max = forms.IntegerField(
+        required=False,
+        label='Riesgo máximo'
+    )
+
+    # FECHA INICIAL
+    fecha_desde = forms.DateField(
+        required=False,
+        label='Fecha desde',
+        widget=forms.DateInput(attrs={'type': 'date'})
+    )
+
+    # FECHA FINAL
+    fecha_hasta = forms.DateField(
+        required=False,
+        label='Fecha hasta',
+        widget=forms.DateInput(attrs={'type': 'date'})
+    )
