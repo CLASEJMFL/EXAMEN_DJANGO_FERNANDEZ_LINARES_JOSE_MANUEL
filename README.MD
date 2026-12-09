@@ -1,3 +1,8 @@
+| |
+| :--- |
+| <span style="color: red;">IMPORTANTE TODO LO QUE NO PONGA EXAMEN_(NOMBRE APLICACION)_(MI NOMBRE Y APELLIDOS) LO HICE CON LA IA PARA TENERLO DE APUNTES NO TOMARLO COMO REFERENCIA)</span> |
+| |
+
 ACTIVAR ENTORNO VIRTUAL >> source venv/bin/activate
 DESACTIVAR ENTORNO VIRTUAL >> deactivate
 
@@ -7,16 +12,23 @@ CREAR LA BASE DE DATOS >> python manage.py makemigrations | python manage.py mig
 
 ARRANCAR SERVER >> python manage.py runserver
 
-| Campo Django | Equivalente SQL / Tipo de relación |
-| :--- | :--- |
-| `CharField` | `VARCHAR` |
-| `TextField` | `TEXT` |
-| `IntegerField` | `INTEGER` |
-| `FloatField` | `REAL` |
-| `DateField` | `DATE` |
-| `BooleanField` | `BOOLEAN` |
-| `ForeignKey` | Relación muchos a uno |
-| `ManyToManyField` | Relación muchos a muchos |
+# Referencia de Modelos, Campos y Validadores en Django
+
+| Código / Campo Django | Equivalente SQL / Tipo | ¿Para qué sirve? |
+| :--- | :--- | :--- |
+| `CharField` | `VARCHAR` | Guarda cadenas de texto cortas (requiere longitud máxima). |
+| `TextField` | `TEXT` | Permite guardar textos largos. |
+| `IntegerField` | `INTEGER` | Guarda números enteros. |
+| `FloatField` | `REAL` | Guarda números con decimales. |
+| `DateField` | `DATE` | Guarda fechas. |
+| `BooleanField` | `BOOLEAN` | Guarda valores de verdadero (`True`) o falso (`False`). |
+| `ForeignKey` | Relación muchos a uno | Vincula múltiples registros con un único registro de otro modelo. |
+| `ManyToManyField(Animal)` | Relación muchos a muchos | Relaciona varias intervenciones con varios animales. |
+| `unique=True` | Restricción `UNIQUE` | Impide repetir el valor en la base de datos (por ejemplo, el nombre). |
+| `default=False` | Restricción `DEFAULT` | Establece un valor por defecto (la intervención no está completada inicialmente). |
+| `MinLengthValidator(100)` | Validador de Django | Exige que el texto tenga al menos 100 caracteres. |
+| `MinValueValidator(0)` | Validador de Django | Impide introducir valores numéricos inferiores a 0. |
+| `MaxValueValidator(10)` | Validador de Django | Impide introducir valores numéricos superiores a 10. |
 
 SABER GITHUB = 
 

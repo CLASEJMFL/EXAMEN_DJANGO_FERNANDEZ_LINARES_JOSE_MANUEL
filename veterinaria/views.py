@@ -1,3 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
+# VISTA PRINCIPAL DE VETERINARIA    
+def inicio(request):
+    return render(request, 'veterinaria/inicio.html')

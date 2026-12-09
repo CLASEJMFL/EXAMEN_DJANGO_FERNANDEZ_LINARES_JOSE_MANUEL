@@ -1,3 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
+# VISTA PRINCIPAL DE APLICACIONES
+def inicio(request):
+    return render(request, 'aplicaciones/inicio.html')
