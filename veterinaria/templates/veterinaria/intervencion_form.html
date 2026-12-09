@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- CONFIGURACIÓN DE LA PÁGINA -->
+<head>
+
+    <!-- INDICAMOS QUE UTILIZAMOS CARACTERES UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- TÍTULO DE LA PESTAÑA DEL NAVEGADOR -->
+    <title>Crear intervención</title>
+
+</head>
+
+<!-- CONTENIDO VISIBLE DE LA PÁGINA -->
+<body>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <h1>Crear intervención</h1>
+
+    <!-- FORMULARIO QUE ENVÍA LOS DATOS MEDIANTE POST -->
+    <form method="POST">
+
+        <!-- TOKEN DE SEGURIDAD OBLIGATORIO PARA POST EN DJANGO -->
+        {% csrf_token %}
+
+        <!-- MOSTRAMOS TODOS LOS CAMPOS DEL FORMULARIO -->
+        <!-- AS_P LOS COLOCA EN PÁRRAFOS -->
+        {{ form.as_p }}
+
+        <!-- BOTÓN PARA ENVIAR EL FORMULARIO -->
+        <button type="submit">Guardar</button>
+
+    </form>
+
+    <!-- ENLACE PARA VOLVER AL LISTADO -->
+    <a href="{% url 'intervencion_lista' %}">
+        Volver al listado
+    </a>
+
+</body>
+</html>

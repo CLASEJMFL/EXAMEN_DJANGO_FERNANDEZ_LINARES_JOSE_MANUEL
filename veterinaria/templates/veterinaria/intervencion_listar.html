@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- CONFIGURACIÓN DE LA PÁGINA -->
+<head>
+    <!-- INDICAMOS QUE UTILIZAMOS CARACTERES UTF-8 -->
+    <meta charset="UTF-8">
+
+    <!-- TÍTULO QUE APARECE EN LA PESTAÑA DEL NAVEGADOR -->
+    <title>Intervenciones</title>
+</head>
+
+<!-- CONTENIDO VISIBLE DE LA PÁGINA -->
+<body>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <h1>Listado de intervenciones</h1>
+
+    <!-- ENLACE PARA IR AL FORMULARIO DE CREACIÓN -->
+    <a href="{% url 'intervencion_crear' %}">
+        Añadir intervención
+    </a>
+
+    <hr>
+
+    <!-- RECORREMOS TODAS LAS INTERVENCIONES QUE NOS ENVÍA LA VISTA -->
+    {% for intervencion in intervenciones %}
+
+        <!-- MOSTRAMOS EL NOMBRE DE LA INTERVENCIÓN -->
+        <h3>{{ intervencion.nombre }}</h3>
+
+        <!-- MOSTRAMOS SU DESCRIPCIÓN -->
+        <p>{{ intervencion.descripcion }}</p>
+
+        <!-- MOSTRAMOS EL TIPO -->
+        <p>Tipo: {{ intervencion.tipo }}</p>
+
+        <!-- MOSTRAMOS EL NIVEL DE RIESGO -->
+        <p>Riesgo: {{ intervencion.nivel_riesgo }}</p>
+
+        <!-- MOSTRAMOS LA FECHA PROGRAMADA -->
+        <p>Fecha programada: {{ intervencion.fecha_programada }}</p>
+
+        <!-- MOSTRAMOS SI ESTÁ COMPLETADA -->
+        <p>Completada: {{ intervencion.completada }}</p>
+
+        <!-- SEPARADOR ENTRE INTERVENCIONES -->
+        <hr>
+
+    <!-- SI NO EXISTE NINGUNA INTERVENCIÓN, MOSTRAMOS ESTE MENSAJE -->
+    {% empty %}
+
+        <p>No hay intervenciones registradas.</p>
+
+    <!-- FINALIZAMOS EL BUCLE -->
+    {% endfor %}
+
+</body>
+</html>
