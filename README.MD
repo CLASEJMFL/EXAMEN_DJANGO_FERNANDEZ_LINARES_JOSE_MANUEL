@@ -5,10 +5,13 @@
 
 ACTIVAR ENTORNO VIRTUAL >> source venv/bin/activate
 DESACTIVAR ENTORNO VIRTUAL >> deactivate
+CREAR EL VENV python -m venv venv
 
 CREAR APLICACIONES >> python manage.py startapp X 
 
-CREAR LA BASE DE DATOS >> python manage.py makemigrations | python manage.py migrate
+COMPROBAR SI HAY ERRORES >> python manage.py check
+
+CREAR LA BASE DE DATOS >> python manage.py makemigrations | python manage.py migrate / en casa cambiar python por py
 
 ARRANCAR SERVER >> python manage.py runserver
 

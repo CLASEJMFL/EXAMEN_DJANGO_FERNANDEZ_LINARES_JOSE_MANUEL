@@ -1,0 +1,25 @@
+{% extends 'aplicaciones/base.html' %}
+
+{% block contenido %}
+
+    <h2>Formulario de comentario</h2>
+
+    <!-- FORMULARIO PARA CREAR O EDITAR -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- MOSTRAMOS TODOS LOS CAMPOS -->
+        {{ form.as_p }}
+
+        <button type="submit">Guardar</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'comentario_lista' %}">
+        Volver al listado
+    </a>
+
+{% endblock %}

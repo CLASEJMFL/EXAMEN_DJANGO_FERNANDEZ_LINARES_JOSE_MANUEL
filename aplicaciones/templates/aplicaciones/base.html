@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de aplicaciones móviles</title>
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <h1>Gestión de aplicaciones móviles</h1>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'comentario_lista' %}">Comentarios</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <p>Aplicación de gestión de comentarios</p>
+    </footer>
+
+</body>
+</html>

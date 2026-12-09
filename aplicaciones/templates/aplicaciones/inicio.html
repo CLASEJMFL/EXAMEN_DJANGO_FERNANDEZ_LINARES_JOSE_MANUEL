@@ -1,0 +1,20 @@
+{% extends 'aplicaciones/base.html' %}
+
+{% block contenido %}
+
+    <h2>Bienvenido a la gestión de aplicaciones móviles</h2>
+
+    <p>Desde esta aplicación podrás gestionar comentarios sobre aplicaciones móviles.</p>
+
+    <a href="{% url 'comentario_lista' %}">
+        Ver comentarios
+    </a>
+
+    <br><br>
+
+    <!-- ENLACE PARA REGISTRAR APLICACIONES -->
+    <a href="{% url 'aplicacion_crear' %}">
+        Registrar aplicación móvil
+    </a>
+
+{% endblock %}

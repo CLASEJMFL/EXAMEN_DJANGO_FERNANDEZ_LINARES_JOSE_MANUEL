@@ -1,0 +1,29 @@
+{% extends 'aplicaciones/base.html' %}
+
+{% block contenido %}
+
+    <h2>Eliminar comentario</h2>
+
+    <p>
+        ¿Estás seguro de que quieres eliminar este comentario?
+    </p>
+
+    <!-- MOSTRAMOS EL COMENTARIO QUE VAMOS A ELIMINAR -->
+    <p>{{ comentario.comentario }}</p>
+
+    <!-- FORMULARIO DE CONFIRMACION -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit">Sí, eliminar</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'comentario_lista' %}">
+        Cancelar
+    </a>
+
+{% endblock %}
