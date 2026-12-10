@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import AplicacionMovil, Comentario
 
-# Register your models here.
+# REGISTRAR LOS MODELOS EN EL ADMINISTRADOR
+admin.site.register(AplicacionMovil)
+admin.site.register(Comentario)

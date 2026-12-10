@@ -43,12 +43,6 @@ class Comentario(models.Model):
     def clean(self):
         super().clean()
 
-        # LA FECHA NO PUEDE SER POSTERIOR A HOY
-        if self.fecha and self.fecha > timezone.localdate():
-            raise ValidationError({
-                'fecha': 'La fecha no puede ser posterior a hoy.'
-            })
-
         # LA FECHA DEBE SER POSTERIOR A LA CREACION DE LA APLICACION
         if self.fecha and self.aplicacion_id:
             if self.fecha <= self.aplicacion.fecha_creacion:

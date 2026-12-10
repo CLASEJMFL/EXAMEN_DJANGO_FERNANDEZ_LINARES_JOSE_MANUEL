@@ -7,6 +7,25 @@
     <title>Gestión de aplicaciones móviles</title>
 </head>
 
+<nav>
+
+    <!-- PAGINA PRINCIPAL -->
+    <a href="{% url 'inicio' %}">Inicio</a>
+
+    <!-- LISTAR -->
+    <a href="{% url 'comentario_lista' %}">Listar</a>
+
+    <!-- AÑADIR -->
+    <a href="{% url 'comentario_crear' %}">Añadir</a>
+
+    <!-- EDITAR -->
+    <a href="{% url 'comentario_lista' %}">Editar</a>
+
+    <!-- ELIMINAR -->
+    <a href="{% url 'comentario_lista' %}">Eliminar</a>
+
+</nav>
+
 <body>
 
     <!-- CABECERA -->
